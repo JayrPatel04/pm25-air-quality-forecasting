@@ -1,0 +1,63 @@
+# Pipeline configuration. Every stage reads from here, so a run is fully described by this file
+# plus data/raw/manifest.json.
+
+paths:
+  raw: data/raw              # untouched downloads, one folder per source, plus manifest.json
+  interim: data/interim      # cleaned data at native resolution (lossless w.r.t. valid values)
+  processed: data/processed  # curated hourly store: fact table + GeoParquet station dimension
+  features: data/features    # model-ready station-hour panel
+  reports: reports           # metrics.json, tables, figures
+
+spatial:
+  projected_crs: "EPSG:7755"   # WGS 84 / India NSF LCC, metric distances valid across India
+  grid_size_deg: 0.25          # analysis grid used to organise stations spatially
+  met_pairing_max_km: 60       # AQ station -> nearest meteorology source cut-off
+  boundaries: null             # optional GeoJSON/Shapefile of districts; adds a district column
+
+cleaning:
+  sentinels: [-999, -9999, 999, 9999, 99999, -1]
+  bounds:                      # physically plausible range per canonical parameter (canonical units)
+    pm25: [0.5, 1000]
+    pm10: [0.5, 2000]
+    no2: [0.0, 1000]
+    rh: [1.0, 100]
+    ws: [0.0, 40]
+    wd: [0.0, 360]
+    temp: [-20.0, 55]
+  hourly_min_coverage: 0.5     # share of expected native readings needed to keep an hourly mean
+  hampel:
+    parameters: [pm25, pm10]
+    window_hours: 25
+    n_sigmas: 4.0
+  flatline_hours: 6            # identical readings for this many consecutive hours = stuck sensor
+  flatline_parameters: [pm25, pm10, no2, temp]   # rh excluded: saturation at 100% is real
+
+storage:
+  compression: zstd
+  compression_level: 9
+  row_group_size: 1000000
+
+features:
+  met_vars: [rh, ws]
+  lags_hours: [1, 2, 3, 6, 9, 12, 18, 24]
+  rolling_hours: [6, 12, 24]
+  calm_threshold_ms: 1.0       # wind below this counts as a calm hour for the stagnation index
+
+model:
+  target_transform: log1p      # PM2.5 is right-skewed; R2 is always reported on the original scale
+  n_splits: 5                  # rolling-origin cross-validation folds
+  gap_hours: 24                # embargo between train and test to stop lag leakage
+  holdout_fraction: 0.2        # final, untouched chronological test block
+  hgb_reference: true          # also fit a gradient-boosting model as a non-linear reference
+  max_train_rows: 2000000      # random subsample cap for very large panels (keeps memory bounded)
+
+analysis:
+  max_lag_hours: 48
+  stations: 6                  # stations with best coverage used for per-station diagnostics
+
+forecast:
+  horizon_days: 7
+  n_origins: 8
+  stations: 3
+  order: [1, 0, 1]
+  seasonal_order: [1, 0, 0, 7]

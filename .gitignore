@@ -1,0 +1,26 @@
+# data is reproducible from `pm25 collect` / `pm25 generate-demo`; never commit it
+data/
+!data/.gitkeep
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.DS_Store
+.streamlit/secrets.toml
+
+# real source list may contain local paths; the example is committed instead
+configs/sources.yaml

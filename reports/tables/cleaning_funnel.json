@@ -1,0 +1,15 @@
+{
+  "unknown_parameter": 0,
+  "non_numeric": 244554,
+  "bad_timestamp": 0,
+  "sentinel": 18385,
+  "out_of_bounds": 5125,
+  "missing": 249404,
+  "duplicate": 80317,
+  "low_hourly_coverage": 254,
+  "flatline": 299,
+  "hampel_spike": 13730,
+  "raw_records": 10725534,
+  "native_valid_records": 10372303,
+  "hourly_records": 4572188
+}

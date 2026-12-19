@@ -1,0 +1,15 @@
+# CSS selectors for the CPCB CCR "advanced search" form used by pm25.ingestion.cpcb_selenium.
+# The portal is an Angular app whose markup changes occasionally. If a step times out:
+#   1. open the URL in Chrome, right-click the control -> Inspect
+#   2. copy a stable selector (id, formcontrolname, or a unique class) into the matching key below
+url: "https://airquality.cpcb.gov.in/ccr/#/caaqm-dashboard-all/caaqm-landing/data"
+date_format: "%d-%m-%Y"
+state_dropdown: "ng-select[formcontrolname='state'], #states"
+city_dropdown: "ng-select[formcontrolname='city'], #cities"
+station_dropdown: "ng-select[formcontrolname='station'], #stations"
+select_all_parameters: "input[type='checkbox'][name='selectAll'], .select-all input"
+averaging_dropdown: "ng-select[formcontrolname='criteria'], #criteria"
+from_date: "input[formcontrolname='fromDate'], #fromDate"
+to_date: "input[formcontrolname='toDate'], #toDate"
+submit_button: "button[type='submit']"
+export_button: "button.export-excel, a[title='Excel'], .fa-file-excel-o"

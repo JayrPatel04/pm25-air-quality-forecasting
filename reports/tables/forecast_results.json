@@ -1,0 +1,138 @@
+{
+  "stations": [
+    "cpcb_hyderabad_07:ST01",
+    "cpcb_lucknow_01:ST01",
+    "lowcost_bengaluru_02:194783"
+  ],
+  "overall": {
+    "sarimax": {
+      "mae": 28.74,
+      "rmse": 43.58
+    },
+    "persistence": {
+      "mae": 39.74,
+      "rmse": 56.94
+    },
+    "seasonal_naive": {
+      "mae": 45.3,
+      "rmse": 65.88
+    },
+    "skill_vs_persistence": 0.235,
+    "coverage_80": 0.738
+  },
+  "by_horizon": {
+    "1": {
+      "sarimax": {
+        "mae": 21.49,
+        "rmse": 29.4
+      },
+      "persistence": {
+        "mae": 22.34,
+        "rmse": 35.45
+      },
+      "seasonal_naive": {
+        "mae": 36.21,
+        "rmse": 51.23
+      },
+      "skill_vs_persistence": 0.171,
+      "coverage_80": 0.792
+    },
+    "2": {
+      "sarimax": {
+        "mae": 29.98,
+        "rmse": 45.81
+      },
+      "persistence": {
+        "mae": 37.87,
+        "rmse": 51.6
+      },
+      "seasonal_naive": {
+        "mae": 42.01,
+        "rmse": 70.28
+      },
+      "skill_vs_persistence": 0.112,
+      "coverage_80": 0.708
+    },
+    "3": {
+      "sarimax": {
+        "mae": 25.17,
+        "rmse": 38.59
+      },
+      "persistence": {
+        "mae": 32.29,
+        "rmse": 51.09
+      },
+      "seasonal_naive": {
+        "mae": 47.98,
+        "rmse": 71.22
+      },
+      "skill_vs_persistence": 0.245,
+      "coverage_80": 0.792
+    },
+    "4": {
+      "sarimax": {
+        "mae": 28.43,
+        "rmse": 37.06
+      },
+      "persistence": {
+        "mae": 40.93,
+        "rmse": 55.46
+      },
+      "seasonal_naive": {
+        "mae": 46.12,
+        "rmse": 64.64
+      },
+      "skill_vs_persistence": 0.332,
+      "coverage_80": 0.708
+    },
+    "5": {
+      "sarimax": {
+        "mae": 27.69,
+        "rmse": 34.24
+      },
+      "persistence": {
+        "mae": 44.42,
+        "rmse": 58.27
+      },
+      "seasonal_naive": {
+        "mae": 43.45,
+        "rmse": 57.19
+      },
+      "skill_vs_persistence": 0.412,
+      "coverage_80": 0.708
+    },
+    "6": {
+      "sarimax": {
+        "mae": 31.33,
+        "rmse": 43.27
+      },
+      "persistence": {
+        "mae": 45.98,
+        "rmse": 60.79
+      },
+      "seasonal_naive": {
+        "mae": 46.96,
+        "rmse": 65.52
+      },
+      "skill_vs_persistence": 0.288,
+      "coverage_80": 0.792
+    },
+    "7": {
+      "sarimax": {
+        "mae": 37.11,
+        "rmse": 66.51
+      },
+      "persistence": {
+        "mae": 54.35,
+        "rmse": 77.47
+      },
+      "seasonal_naive": {
+        "mae": 54.35,
+        "rmse": 77.47
+      },
+      "skill_vs_persistence": 0.141,
+      "coverage_80": 0.667
+    }
+  },
+  "setup": "Daily SARIMAX, exog = previous-day RH and wind, perfect-prognosis exogenous inputs"
+}

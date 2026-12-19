@@ -1,0 +1,77 @@
+{
+  "etl": {
+    "n_sources": 50,
+    "n_formats": 6,
+    "n_providers": 6,
+    "n_stations": 64,
+    "n_aq_stations": 52,
+    "n_grid_cells": 39,
+    "date_start": "2022-12-31 18:00:00+00:00",
+    "date_end": "2024-12-30 18:00:00+00:00",
+    "raw_records": 10725534,
+    "native_valid_records": 10372303,
+    "hourly_records": 4572188,
+    "raw_bytes": 257452995,
+    "native_parquet_bytes": 39650286,
+    "processed_bytes": 17746142,
+    "native_size_reduction_pct": 84.6,
+    "dataset_size_reduction_pct": 93.11,
+    "funnel": {
+      "unknown_parameter": 0,
+      "non_numeric": 244554,
+      "bad_timestamp": 0,
+      "sentinel": 18385,
+      "out_of_bounds": 5125,
+      "missing": 249404,
+      "duplicate": 80317,
+      "low_hourly_coverage": 254,
+      "flatline": 299,
+      "hampel_spike": 13730,
+      "raw_records": 10725534,
+      "native_valid_records": 10372303,
+      "hourly_records": 4572188
+    }
+  },
+  "panel": {
+    "aq_stations": 52,
+    "station_hours": 911026,
+    "pm25_coverage_pct": 97.19,
+    "met_from_paired_pct": 69.55
+  },
+  "temporal": {
+    "rh_peak_lag_h": 3,
+    "ws_peak_lag_h": 2,
+    "rh_corr_peak_vs_lag0": [
+      0.721,
+      0.709
+    ],
+    "ws_corr_peak_vs_lag0": [
+      -0.666,
+      -0.657
+    ],
+    "median_seasonal_strength_24h": 0.38,
+    "dominant_period_h": 24.0,
+    "kruskal_p_value": 0.0
+  },
+  "regression": {
+    "baseline_r2_holdout": 0.6454,
+    "lagged_r2_holdout": 0.8457,
+    "baseline_r2_cv": 0.5983,
+    "lagged_r2_cv": 0.7823,
+    "r2_gain_holdout": 0.2003,
+    "baseline_rmse_holdout": 54.876,
+    "lagged_rmse_holdout": 36.196,
+    "f_test_p_value": 0.0,
+    "hgb_r2_holdout": 0.851,
+    "stations_improved_pct": 100.0,
+    "n_rows": 822217
+  },
+  "forecast": {
+    "sarimax_mae": 28.74,
+    "persistence_mae": 39.74,
+    "seasonal_naive_mae": 45.3,
+    "skill_vs_persistence": 0.235,
+    "interval80_coverage": 0.738,
+    "day1_mae": 21.49
+  }
+}

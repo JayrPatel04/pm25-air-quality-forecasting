@@ -1,0 +1,63 @@
+# Real-data source list for `pm25 collect`. Copy to configs/sources.yaml and edit.
+#
+# One entry = one source in the manifest. The original study used 50 sources: CPCB stations (one source
+# each), OpenAQ bounding boxes, Open-Meteo grid points and hand-downloaded state-board / sensor files.
+# Coordinates below are approximate; take exact ones from the CPCB station list before a real run.
+# Collect at least two full years so the chronological hold-out contains months seen in training.
+
+date_range:
+  start: 2023-01-01
+  end: 2024-12-31
+
+cpcb_selectors: configs/cpcb_selectors.yaml
+
+sources:
+  # ---- CPCB CCR portal (Selenium). Names must match the portal dropdown text exactly. --------------
+  - id: cpcb_mumbai_bandra
+    collector: cpcb_selenium
+    params: {state: Maharashtra, city: Mumbai, station: "Bandra, Mumbai - MPCB",
+             lat: 19.06, lon: 72.84, averaging: "15 Minutes", max_days_per_request: 90}
+  - id: cpcb_mumbai_colaba
+    collector: cpcb_selenium
+    params: {state: Maharashtra, city: Mumbai, station: "Colaba, Mumbai - MPCB",
+             lat: 18.91, lon: 72.82, averaging: "15 Minutes", max_days_per_request: 90}
+  - id: cpcb_delhi_anand_vihar
+    collector: cpcb_selenium
+    params: {state: Delhi, city: Delhi, station: "Anand Vihar, Delhi - DPCC",
+             lat: 28.65, lon: 77.32, averaging: "15 Minutes", max_days_per_request: 90}
+  - id: cpcb_delhi_rk_puram
+    collector: cpcb_selenium
+    params: {state: Delhi, city: Delhi, station: "R K Puram, Delhi - DPCC",
+             lat: 28.56, lon: 77.18, averaging: "15 Minutes", max_days_per_request: 90}
+
+  # ---- OpenAQ v3 (export OPENAQ_API_KEY=...) -----------------------------------------------------
+  - id: openaq_mumbai
+    collector: openaq
+    params: {bbox: [72.77, 18.89, 73.05, 19.30], parameters: [pm25, pm10], max_locations: 25}
+  - id: openaq_delhi_ncr
+    collector: openaq
+    params: {bbox: [76.84, 28.40, 77.35, 28.88], parameters: [pm25, pm10], max_locations: 25}
+
+  # ---- Open-Meteo archive: meteorology for stations without RH / wind sensors --------------------
+  - id: openmeteo_mumbai
+    collector: openmeteo
+    params: {points: [[19.07, 72.88], [19.20, 72.97]], names: [Mumbai central, Mumbai east]}
+  - id: openmeteo_delhi
+    collector: openmeteo
+    params: {points: [[28.61, 77.21], [28.70, 77.10]], names: [Delhi central, Delhi north-west]}
+
+  # ---- Files downloaded by hand ------------------------------------------------------------------
+  - id: mpcb_board_export
+    collector: files
+    provider: Maharashtra PCB
+    params: {folder: ~/Downloads/mpcb, pattern: "*.csv", format: board_csv, freq_minutes: 60,
+             timezone: Asia/Kolkata}
+    stations:
+      - {code: ST01, name: "Board station 1", lat: 19.03, lon: 72.85}
+  - id: lowcost_sensors_mumbai
+    collector: files
+    provider: Low-cost sensor network
+    params: {folder: ~/Downloads/sensors, pattern: "*.csv", format: lowcost_csv, freq_minutes: 10,
+             timezone: UTC, unit_overrides: {pm2.5_atm: ug/m3, humidity: "%", temperature: degF}}
+    stations:
+      - {code: "123456", name: "Sensor 123456", lat: 19.11, lon: 72.91}
