@@ -329,8 +329,7 @@ every push.
 
 ## Author
 
-**Jay Patel** · B.Tech Information Technology, K.J. Somaiya Institute of Technology · Data Engineer
-[jayrpatel04@gmail.com](mailto:jayrpatel04@gmail.com)
+**Jay Patel**
 
 ## License
 

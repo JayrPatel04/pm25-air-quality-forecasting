@@ -9,7 +9,7 @@ description = "Multi-source PM2.5 ingestion, ETL, temporal analysis and forecast
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Jay Patel", email = "jayrpatel04@gmail.com" }]
+authors = [{ name = "Jay Patel" }]
 dependencies = [
     "pandas>=2.1",
     "numpy>=1.26",
